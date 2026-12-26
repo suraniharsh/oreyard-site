@@ -76,7 +76,11 @@ function parse(slug: string, file: string): Article {
   const meta: Record<string, string> = {}
   for (const line of match[1].split("\n")) {
     const at = line.indexOf(":")
-    if (at > 0) meta[line.slice(0, at).trim()] = line.slice(at + 1).trim()
+    if (at <= 0) continue
+    const value = line.slice(at + 1).trim()
+    // A value in quotes, as YAML writes one that holds a colon, is the text inside them.
+    const quoted = /^(["'])(.*)\1$/.exec(value)
+    meta[line.slice(0, at).trim()] = quoted ? quoted[2] : value
   }
   for (const key of ["title", "description", "updated"]) {
     if (!meta[key]) throw new Error(`content/learn/${slug}.md: no ${key}`)

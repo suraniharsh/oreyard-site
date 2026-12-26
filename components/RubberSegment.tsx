@@ -4,7 +4,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState, type CSSProperties
 import { animate, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react';
 
 export type RubberSegmentSize = 'sm' | 'md' | 'lg';
-export type RubberSegmentItem = string | { value: string; label: ReactNode; icon?: ReactNode };
+export type RubberSegmentItem = string | { value: string; label: ReactNode; icon?: ReactNode; name?: string };
 
 export interface RubberSegmentProps {
   items: RubberSegmentItem[];
@@ -377,6 +377,7 @@ const RubberSegment: React.FC<RubberSegmentProps> = ({
           }}
           type="button"
           role="radio"
+          aria-label={'name' in item ? item.name : undefined}
           aria-checked={i === index}
           tabIndex={i === index ? 0 : -1}
           disabled={disabled}

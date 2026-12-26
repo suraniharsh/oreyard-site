@@ -37,7 +37,7 @@ function Words({ version, releaseUrl, links }: Props) {
         className="pointer-events-auto group mb-5 inline-flex sm:mb-7 items-center gap-2 rounded-full bg-white/[0.06] py-1 pr-3 pl-1 text-[13px] text-foreground/80 ring-1 ring-white/10 backdrop-blur-md transition hover:bg-white/10"
       >
         <span className="rounded-full bg-primary px-2 py-0.5 font-pixel text-[11px] text-primary-foreground">{version ? `v${version}` : "NEW"}</span>
-        Everyone in their own skin
+        Now with mods, plugins and shaders
         <ArrowUpRight className="size-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </a>
 
@@ -124,6 +124,9 @@ export function Hero(props: Props) {
   // The stage's size, so the window knows where it ends up.
   const [size, setSize] = useState({ w: 1440, h: 900 })
   const [narrow, setNarrow] = useState(false)
+  // Until the stage is measured, the window simply fills it: drawn at the guess (1440 x 900) and then
+  // shrunk, it moved the land on phones (Search Console's layout shift, 0.48).
+  const [measured, setMeasured] = useState(false)
 
   const still = useMotionValue(0)
   const build = useTransform(scrollYProgress, [0.1, 0.62], [0, 1], { clamp: true })
@@ -147,6 +150,7 @@ export function Hero(props: Props) {
     const measure = () => {
       setSize((old) => (old.w === el.clientWidth && old.h === el.clientHeight ? old : { w: el.clientWidth, h: el.clientHeight }))
       setNarrow(el.clientWidth < 768)
+      setMeasured(true)
     }
     measure()
     const observer = new ResizeObserver(measure)
@@ -197,7 +201,7 @@ export function Hero(props: Props) {
     <section id="top" aria-label="Oreyard" ref={track} className="relative h-[280svh]">
       <div ref={stage} className="sticky top-0 h-[100svh] min-h-[640px] overflow-hidden">
         <motion.div
-          style={{ width, height, top, borderRadius: radius, boxShadow: shadow }}
+          style={measured ? { width, height, top, borderRadius: radius, boxShadow: shadow } : { width: "100%", height: "100%", top: 0 }}
           className="absolute left-1/2 z-0 -translate-x-1/2 overflow-hidden"
         >
           <OreyardWindow build={build} ready={ready} />

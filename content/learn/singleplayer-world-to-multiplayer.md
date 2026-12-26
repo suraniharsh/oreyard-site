@@ -1,6 +1,6 @@
 ---
-title: Turn a singleplayer Minecraft world into multiplayer
-description: How to turn your singleplayer Minecraft Java world into a multiplayer server. Find the saves folder, copy the world, set level-name and keep your items.
+title: "Make a singleplayer Minecraft world multiplayer (Java, 2026)"
+description: "Yes, you can: copy your singleplayer world into a server and friends join with every build and item. Step by step for Minecraft Java, or in one click."
 short: Singleplayer to server
 keywords: turn singleplayer minecraft world into multiplayer, singleplayer world to server, minecraft world to server, how to put a minecraft world on a server, minecraft saves folder, level-name
 updated: 2026-12-25

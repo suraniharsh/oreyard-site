@@ -92,6 +92,7 @@ export function ThemePick({ className }: { className?: string }) {
         aria-label="Theme"
         items={THEMES.map((t) => ({
           value: t.id,
+          name: t.name,
           label: <span className="hidden sm:inline">{t.name}</span>,
           icon: <span className="size-2.5 rounded-full ring-1 ring-white/25" style={{ backgroundColor: t.primary }} />,
         }))}
