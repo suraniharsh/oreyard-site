@@ -86,8 +86,14 @@ export default function GuidePage() {
               <Ui>More info</Ui> and then <Ui>Run anyway</Ui>. It installs just for you; no administrator needed.
             </li>
             <li>
-              <strong>Linux:</strong> allow the <code>.AppImage</code> to run (right-click → Properties → Executable), then
-              double-click it. Oreyard adds itself to your apps.
+              <strong>Ubuntu, Debian, Linux Mint, Pop!_OS:</strong> open the <code>.deb</code> to install it.
+            </li>
+            <li>
+              <strong>Fedora, openSUSE:</strong> open the <code>.rpm</code> to install it.
+            </li>
+            <li>
+              <strong>Any other Linux:</strong> allow the <code>.AppImage</code> to run (right-click → Properties →
+              Executable), then double-click it. Oreyard adds itself to your apps.
             </li>
           </ul>
 

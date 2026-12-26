@@ -21,7 +21,7 @@ Oreyard एक फ्री और open source app है ([GitHub पर code](
 
 1. [Download page](/download) पर जाएं और अपने PC के लिए file लें।
 2. **Windows:** `Setup.exe` पर double-click करें। अगर Windows कहे कि उसने PC को बचाया है, तो **More info** और फिर **Run anyway** दबाएं।
-3. **Linux:** `.AppImage` file को चलाने की अनुमति दें और double-click करें।
+3. **Linux:** Ubuntu, Debian या Mint पर `.deb` file खोलें, Fedora या openSUSE पर `.rpm` file खोलें। बाकी किसी भी Linux पर `.AppImage` file को चलाने की अनुमति दें और double-click करें।
 
 ## Step 2: "Make your world"
 

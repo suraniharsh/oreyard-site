@@ -3,7 +3,8 @@ export const site = {
   name: "Oreyard",
   url: "https://oreyard.suraniharsh.com",
   github: "https://github.com/oreyard/oreyard",
-  core: "https://github.com/oreyard/oreyard-core",
+  /** The engine, inside the app's repository since December 2026. */
+  core: "https://github.com/oreyard/oreyard/tree/main/crates/oreyard-core",
   issues: "https://github.com/oreyard/oreyard/issues",
   releases: "https://github.com/oreyard/oreyard/releases",
   license: "https://github.com/oreyard/oreyard/blob/main/LICENSE",

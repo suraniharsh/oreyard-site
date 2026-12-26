@@ -4,7 +4,8 @@
  */
 export const FACTS = [
   "Oreyard is a free, open-source desktop app (GPL-3.0-or-later) that runs a Minecraft: Java Edition server on your own PC.",
-  "It runs on Windows 11 and 64-bit Linux (AppImage). There is no macOS version yet. Windows 10 should work but hasn't been tested.",
+  "It runs on Windows 11 and 64-bit Linux: a .deb for Ubuntu, Debian, Linux Mint and Pop!_OS, an .rpm for Fedora and openSUSE, and an AppImage for any other distribution (glibc 2.35 or newer). There is no macOS version yet. Windows 10 should work but hasn't been tested.",
+  "Since 0.1.10 the app is also the `oreyard` command for the terminal (`oreyard --help`), with nothing else to install. Oreyard Core, its engine, lives in the same repository.",
   "There is no account to make, no ads and nothing to pay.",
   "Server types: Paper, Vanilla or Fabric, any Minecraft Java version you pick. Oreyard downloads a safe Java by itself.",
   "You can start a new world or bring one you have: a single-player world on the PC, a folder or a .zip. Oreyard works on a copy.",
