@@ -1,6 +1,6 @@
 ---
-title: Free Minecraft Realms alternative: Oreyard vs Realms
-description: Looking for a free Realms alternative? Oreyard vs Minecraft Realms for Java compared: monthly price, players, plugins, backups and when your world is on.
+title: "Minecraft Realms alternative for Java (free, 2026)"
+description: "A free Minecraft Realms alternative for Java: your own server on your PC, no $7.99 a month, up to 100 players, plugins and mods. Compared side by side."
 short: Realms alternative
 keywords: minecraft realms alternative, free realms alternative, free alternative to minecraft realms, realms alternative java, minecraft realms vs server, realms without paying
 updated: 2026-12-25

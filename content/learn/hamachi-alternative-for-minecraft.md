@@ -1,6 +1,6 @@
 ---
-title: "Hamachi alternative for Minecraft: no VPN for your friends"
-description: Looking for a Hamachi alternative for Minecraft? Hamachi, Radmin VPN, ZeroTier and Tailscale compared with a relay address that friends don't have to install anything for.
+title: "Hamachi alternative for Minecraft (no VPN for friends)"
+description: "A Hamachi alternative for Minecraft: Hamachi, Radmin VPN, ZeroTier and Tailscale compared with a relay address friends join without installing anything."
 short: Hamachi alternative
 keywords: hamachi alternative for minecraft, hamachi alternative, radmin vpn minecraft, zerotier minecraft server, tailscale minecraft server, minecraft lan over internet, play minecraft lan on different networks, hamachi minecraft not working
 updated: 2026-12-16

@@ -1,8 +1,8 @@
 ---
-title: How to back up a Minecraft server (and restore it)
-description: How to back up a Minecraft server or world: the safe manual way with save-off and save-all, which folders to copy, how often, and how to restore a backup.
+title: How to back up and restore a Minecraft server
+description: "How to back up a Minecraft server or world and roll it back: save-off and save-all, which folders to copy, how often, and how to restore a backup safely."
 short: Back up your server
-keywords: how to back up a minecraft server, minecraft server backup, how to backup minecraft world, minecraft world backup, restore minecraft server backup, save-off save-all backup
+keywords: how to back up a minecraft server, minecraft server backup, how to backup minecraft world, minecraft world backup, restore minecraft server backup, how to rollback a minecraft server, how to save a minecraft server, how to load a minecraft backup, save-off save-all backup
 updated: 2026-12-14
 ---
 

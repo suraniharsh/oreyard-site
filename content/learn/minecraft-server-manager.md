@@ -1,6 +1,6 @@
 ---
-title: "Minecraft server manager apps compared: Oreyard, auto-mcs, Crafty and more"
-description: The free Minecraft server managers compared on what matters for playing with friends: desktop app or web panel, mods, backups, systems, and whether friends can join without port forwarding.
+title: Minecraft server manager apps compared (2026)
+description: "Free Minecraft server managers compared: Oreyard, auto-mcs, Crafty, MCSManager and MCSS. Desktop app or web panel, mods, backups, joining from anywhere."
 short: Server managers compared
 keywords: minecraft server manager, minecraft server manager gui, minecraft server manager windows, minecraft server manager linux, free minecraft server manager, minecraft server software, auto-mcs alternative, crafty controller alternative, mcsmanager alternative, mcss alternative
 updated: 2026-12-25
