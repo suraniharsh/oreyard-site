@@ -40,7 +40,6 @@ jobs:
           {
             gh api 'repos/oreyard/oreyard/releases?per_page=100' --jq '[.[] | select(.draft | not) | {tag_name, body, assets: [.assets[].name]}]'
             gh api repos/oreyard/oreyard/commits/main --jq .sha
-            gh api repos/oreyard/oreyard-core/releases/latest --jq '{tag_name, assets: [.assets[].name]}'
           } > state.json
           echo "key=deployed-${{ github.sha }}-$(sha256sum state.json | cut -c1-16)" >> "$GITHUB_OUTPUT"
 
