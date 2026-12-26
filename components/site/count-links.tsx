@@ -7,8 +7,14 @@ import { track } from "@/lib/analytics"
 /** What a release file is, from its name: the only download detail worth comparing. */
 function system(file: string) {
   if (file.endsWith("Setup.exe")) return "windows"
-  if (file.endsWith(".AppImage")) return "linux"
+  if (file.endsWith(".AppImage") || file.endsWith(".deb") || file.endsWith(".rpm")) return "linux"
   return "other"
+}
+
+/** Which Linux file, since 0.1.10 has three. */
+function kind(file: string) {
+  const end = file.match(/\.(AppImage|deb|rpm)$/)
+  return end ? end[1].toLowerCase() : undefined
 }
 
 /**
@@ -49,7 +55,8 @@ export function CountLinks() {
       }
       const release = url.pathname.match(/\/releases\/download\/v?([^/]+)\/([^/]+)$/)
       if (release) {
-        track("download", { system: system(release[2]), version: release[1], ...named })
+        const file = kind(release[2])
+        track("download", { system: system(release[2]), version: release[1], ...(file ? { file } : {}), ...named })
         return
       }
       // Only the site and the first two parts of the path, like github.com/oreyard/oreyard.
