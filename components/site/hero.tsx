@@ -124,6 +124,9 @@ export function Hero(props: Props) {
   // The stage's size, so the window knows where it ends up.
   const [size, setSize] = useState({ w: 1440, h: 900 })
   const [narrow, setNarrow] = useState(false)
+  // Until the stage is measured, the window simply fills it: drawn at the guess (1440 x 900) and then
+  // shrunk, it moved the land on phones (Search Console's layout shift, 0.48).
+  const [measured, setMeasured] = useState(false)
 
   const still = useMotionValue(0)
   const build = useTransform(scrollYProgress, [0.1, 0.62], [0, 1], { clamp: true })
@@ -147,6 +150,7 @@ export function Hero(props: Props) {
     const measure = () => {
       setSize((old) => (old.w === el.clientWidth && old.h === el.clientHeight ? old : { w: el.clientWidth, h: el.clientHeight }))
       setNarrow(el.clientWidth < 768)
+      setMeasured(true)
     }
     measure()
     const observer = new ResizeObserver(measure)
@@ -197,7 +201,7 @@ export function Hero(props: Props) {
     <section id="top" aria-label="Oreyard" ref={track} className="relative h-[280svh]">
       <div ref={stage} className="sticky top-0 h-[100svh] min-h-[640px] overflow-hidden">
         <motion.div
-          style={{ width, height, top, borderRadius: radius, boxShadow: shadow }}
+          style={measured ? { width, height, top, borderRadius: radius, boxShadow: shadow } : { width: "100%", height: "100%", top: 0 }}
           className="absolute left-1/2 z-0 -translate-x-1/2 overflow-hidden"
         >
           <OreyardWindow build={build} ready={ready} />
