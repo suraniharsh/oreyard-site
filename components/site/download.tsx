@@ -19,9 +19,10 @@ type Props = {
   releaseUrl: string
   windows?: Asset
   linux?: Asset
-  cliVersion: string
-  cliWindows?: Asset
-  cliLinux?: Asset
+  /** Ubuntu, Debian, Linux Mint, Pop!_OS. From 0.1.10. */
+  deb?: Asset
+  /** Fedora, openSUSE. From 0.1.10. */
+  rpm?: Asset
   /** Off on the Download page, whose header already says it. */
   heading?: boolean
 }
@@ -84,7 +85,6 @@ export function Download(props: Props) {
         {(["windows", "linux"] as const).map((system) => {
           const Icon = system === "windows" ? WindowsIcon : LinuxIcon
           const app = system === "windows" ? props.windows : props.linux
-          const cli = system === "windows" ? props.cliWindows : props.cliLinux
           return (
             <motion.div
               key={system}
@@ -140,7 +140,7 @@ export function Download(props: Props) {
                       </a>
                     </>
                   ) : (
-                    "64-bit Linux. Make the file runnable, then open it: Oreyard adds itself to your apps."
+                    "64-bit Linux. Ubuntu, Debian, Mint: the .deb. Fedora, openSUSE: the .rpm. Any other: the AppImage, made runnable, then opened."
                   )}
                 </p>
               </div>
@@ -154,6 +154,20 @@ export function Download(props: Props) {
                   </Row>
                 ) : (
                   <>
+                    {props.deb && (
+                      <Row label="Ubuntu, Debian, Mint">
+                        <Pill href={props.deb.url}>
+                          .deb <ArrowDownToLine className="size-3.5" />
+                        </Pill>
+                      </Row>
+                    )}
+                    {props.rpm && (
+                      <Row label="Fedora, openSUSE">
+                        <Pill href={props.rpm.url}>
+                          .rpm <ArrowDownToLine className="size-3.5" />
+                        </Pill>
+                      </Row>
+                    )}
                     <Row label="AppImage">
                       <Pill href={app?.url}>
                         x86_64 <ArrowDownToLine className="size-3.5" />
@@ -165,12 +179,9 @@ export function Download(props: Props) {
                   </>
                 )}
                 <Row label="Command line">
-                  <span className="hidden items-center gap-1.5 font-mono text-[12px] text-muted-foreground sm:flex">
-                    <Terminal className="size-3.5" /> oreyard{props.cliVersion && ` v${props.cliVersion}`}
+                  <span className="flex items-center gap-1.5 font-mono text-[12px] text-muted-foreground">
+                    <Terminal className="size-3.5" /> oreyard, comes with the app
                   </span>
-                  <Pill href={cli?.url}>
-                    {system === "windows" ? ".zip" : ".tar.gz"} <ArrowDownToLine className="size-3.5" />
-                  </Pill>
                 </Row>
                 <Row label="Source code">
                   <Pill href="https://github.com/oreyard/oreyard">
