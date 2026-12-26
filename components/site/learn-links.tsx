@@ -6,6 +6,8 @@ import { articles, comparisons } from "@/lib/learn"
 export function LearnLinks() {
   const list = articles().filter((a) => a.lang === "en").slice(0, 6)
   const compare = comparisons()
+  // India sends the most clicks from Google: the Hindi guide gets its own way in from Home.
+  const hindi = articles().find((a) => a.lang === "hi")
   if (!list.length) return null
   return (
     <section aria-labelledby="learn-title" className="mx-auto max-w-6xl px-5 pt-24 sm:px-8 sm:pt-28">
@@ -47,6 +49,18 @@ export function LearnLinks() {
             </Link>
           ))}
         </nav>
+      )}
+      {hindi && (
+        <p lang="hi" className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="font-mono text-[12px] tracking-wide text-muted-foreground">हिंदी में</span>
+          <Link
+            href={`/learn/${hindi.slug}`}
+            data-track="home-hindi"
+            className="text-[14px] text-foreground/75 underline-offset-4 transition-colors hover:text-foreground hover:underline"
+          >
+            {hindi.title}
+          </Link>
+        </p>
       )}
     </section>
   )
