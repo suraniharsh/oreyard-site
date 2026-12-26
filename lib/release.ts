@@ -55,9 +55,9 @@ async function latest(repo: Repo): Promise<Release> {
   return release ? fromGitHub(release) : unknown(repo)
 }
 
+/** The newest release of the app, which is also the `oreyard` command since 0.1.10. */
 export async function releases() {
-  const [app, core] = await Promise.all([latest("oreyard/oreyard"), latest("oreyard/oreyard-core")])
-  return { app, core }
+  return { app: await latest("oreyard/oreyard") }
 }
 
 /** Every release of a repository, newest first, with its notes. */

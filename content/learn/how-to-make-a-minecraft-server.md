@@ -34,7 +34,7 @@ The rest of this page is about the third way: a server on your own PC.
 
 Oreyard is a free, open-source app for Windows and Linux that does all the server steps for you. It does not work on macOS, and for mods it runs Fabric (not Forge).
 
-1. **Download Oreyard** from the [download page](/download) and install it. On Windows, the installer is not signed yet, so Windows may say it protected your PC. Click **More info**, then **Run anyway**. On Linux, allow the AppImage to run and double-click it.
+1. **Download Oreyard** from the [download page](/download) and install it. On Windows, the installer is not signed yet, so Windows may say it protected your PC. Click **More info**, then **Run anyway**. On Linux, open the .deb (Ubuntu, Debian, Mint) or the .rpm (Fedora, openSUSE), or allow the AppImage to run and double-click it.
 2. **Tell it your Minecraft name.** The first time, Oreyard asks **"What's your Minecraft name?"**. You become the world's admin and the first player on its list.
 3. **Make your world.** On the **"Make your world"** screen, give it a **Name** and pick **"A new world"** or **"A world you have"** (one of your single-player worlds, see [singleplayer world to multiplayer](/learn/singleplayer-world-to-multiplayer)).
 4. **Answer "Does everyone own Minecraft?"** Pick **"Yes, everyone"** if all your friends bought the game. Pick **"Some use TLauncher"** if some play without a bought copy. In that mode, names aren't checked, so share the address only with friends.

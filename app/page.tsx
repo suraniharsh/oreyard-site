@@ -31,7 +31,7 @@ export const metadata = pageMeta({
 
 /** Dawn on the land at the top, night at the bottom: the page is a day in the world. */
 export default async function Home() {
-  const { app, core } = await releases()
+  const { app } = await releases()
   const links = { windows: asset(app, "Setup.exe")?.url, linux: asset(app, ".AppImage")?.url }
   return (
     <main>
@@ -51,9 +51,8 @@ export default async function Home() {
         releaseUrl={app.url}
         windows={asset(app, "Setup.exe")}
         linux={asset(app, ".AppImage")}
-        cliVersion={core.version}
-        cliWindows={asset(core, "windows-x86_64.zip")}
-        cliLinux={asset(core, "linux-x86_64.tar.gz")}
+        deb={asset(app, ".deb")}
+        rpm={asset(app, ".rpm")}
       />
       <Steps />
       <Features />

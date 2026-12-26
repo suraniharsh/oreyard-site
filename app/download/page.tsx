@@ -18,13 +18,22 @@ export const metadata: Metadata = pageMeta({
 
 const NEEDS: [string, string][] = [
   ["Windows", "Windows 11, 64-bit. Windows 10 should work too, but hasn't been tested yet."],
-  ["Linux", "A 64-bit distribution from 2022 or newer. Each release is opened on Ubuntu, Debian, Fedora and Arch before it goes out."],
+  ["Linux", "A 64-bit distribution from 2022 or newer: Ubuntu 22.04, Debian 12, Fedora 36 or later. The .deb and .rpm are installed on Ubuntu, Debian, Fedora and openSUSE, and the AppImage opened on Arch too, before each release goes out."],
   ["Java", "Nothing to install. Oreyard fetches a safe Java for your world by itself."],
   ["Internet", "To download Minecraft and Java the first time, and while friends who bought Minecraft play."],
   ["Your friends", "Only Minecraft: Java Edition. They don't need Oreyard."],
 ]
 
+/** The files of a release worth listing, and what to call them. Older releases only have the first two. */
+const KINDS: [string, string][] = [
+  ["Setup.exe", "Windows"],
+  [".AppImage", "AppImage"],
+  [".deb", ".deb"],
+  [".rpm", ".rpm"],
+]
+
 const COMMANDS: [string, string][] = [
+  ["oreyard --help", "everything it can do; oreyard on its own opens the app"],
   ["oreyard new survival", "makes a world; asks for the type, the version and Mojang's EULA"],
   ["oreyard run survival", "starts it, with its console; Ctrl+C stops it safely"],
   ["oreyard backup survival", "packs the world into a dated backup"],
@@ -33,7 +42,7 @@ const COMMANDS: [string, string][] = [
 ]
 
 export default async function DownloadPage() {
-  const [{ app, core }, all] = await Promise.all([releases(), history("oreyard/oreyard")])
+  const [{ app }, all] = await Promise.all([releases(), history("oreyard/oreyard")])
   return (
     <main>
       <JsonLd
@@ -50,9 +59,8 @@ export default async function DownloadPage() {
         releaseUrl={app.url}
         windows={asset(app, "Setup.exe")}
         linux={asset(app, ".AppImage")}
-        cliVersion={core.version}
-        cliWindows={asset(core, "windows-x86_64.zip")}
-        cliLinux={asset(core, "linux-x86_64.tar.gz")}
+        deb={asset(app, ".deb")}
+        rpm={asset(app, ".rpm")}
       />
 
       <WindowsWarning version={app.version} releaseUrl={app.url} />
@@ -73,8 +81,9 @@ export default async function DownloadPage() {
         <section aria-labelledby="cli">
           <h2 id="cli" className="mb-3 text-[28px] font-semibold tracking-[-0.03em]">The command line</h2>
           <p className="mb-8 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
-            Oreyard Core is the engine inside the app, as a single <code className="font-mono text-foreground/90">oreyard</code>{" "}
-            command. For servers without a screen, or if you like a terminal.
+            Oreyard is also the <code className="font-mono text-foreground/90">oreyard</code> command, with nothing else to
+            install. The Windows installer, the .deb and the .rpm put it in your terminal; the AppImage does once you&rsquo;ve
+            opened it. For servers without a screen, or if you like a terminal.
           </p>
           <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0f0d]">
             <div className="flex items-center gap-1.5 border-b border-white/[0.06] px-4 py-3">
@@ -115,15 +124,14 @@ export default async function DownloadPage() {
                   <span className="text-[13px] text-muted-foreground">{day(release.date)}</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {release.assets
-                    .filter((file) => file.name.endsWith("Setup.exe") || file.name.endsWith(".AppImage"))
+                  {KINDS.flatMap(([end]) => release.assets.filter((file) => file.name.endsWith(end)))
                     .map((file) => (
                       <a
                         key={file.name}
                         href={file.url}
                         className="rounded-lg border border-white/[0.08] px-3 py-1.5 font-mono text-[12px] text-muted-foreground transition-colors hover:border-white/20 hover:text-foreground"
                       >
-                        {file.name.endsWith(".exe") ? "Windows" : "Linux"} · {megabytes(file.size)}
+                        {KINDS.find(([end]) => file.name.endsWith(end))?.[1]} · {megabytes(file.size)}
                       </a>
                     ))}
                   <a href={`/changelog#v${release.version}`} className="px-2 py-1.5 text-[12px] text-muted-foreground hover:text-foreground">
